@@ -1,0 +1,5 @@
+vim.keymap.set("n", "<leader>-", "<CMD>split<CR>", { desc = "split below" })
+vim.keymap.set("n", "<leader>\\", "<CMD>vsplit<CR>", { desc = "split right" })
+vim.keymap.set("n", "<leader>yp", function()
+  vim.fn.setreg("+", vim.fn.expand("%") .. ":" .. vim.fn.line("."))
+end, { silent = true, desc = "yank file:line to clipboard" })
