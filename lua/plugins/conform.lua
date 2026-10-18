@@ -24,7 +24,6 @@ return {
       lua = { "stylua" },
       python = { "ruff_format" },
       sh = { "shfmt" },
-      go = { "gofmt" },
     },
     default_format_opts = { lsp_format = "fallback" },
     format_on_save = function(bufnr)
