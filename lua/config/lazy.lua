@@ -9,7 +9,6 @@ require("lazy").setup({
   spec = { { import = "plugins" } },
   local_spec = false,
   install = { missing = false },
-  checker = { enabled = false },
   pkg = { enabled = false },
   rocks = { enabled = false },
 })
