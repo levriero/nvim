@@ -8,8 +8,6 @@ vim.diagnostic.config({
       [vim.diagnostic.severity.INFO] = "󰋽",
     },
   },
-  underline = true,
-  update_in_insert = false,
   severity_sort = true,
   float = {
     source = true,
