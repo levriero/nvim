@@ -1,7 +1,7 @@
 local capabilities = vim.lsp.protocol.make_client_capabilities()
 local ok, blink = pcall(require, "blink.cmp")
 if ok then
-  capabilities = blink.get_lsp_capabilities(capabilities)
+  capabilities = blink.get_lsp_capabilities(nil, true)
 end
 vim.lsp.config("*", { capabilities = capabilities })
 
@@ -30,11 +30,6 @@ vim.api.nvim_create_autocmd("LspAttach", {
     end
     navigation("gd", "textDocument/definition", vim.lsp.buf.definition, "go to definition")
     navigation("gD", "textDocument/declaration", vim.lsp.buf.declaration, "go to declaration")
-    map("<leader>wa", vim.lsp.buf.add_workspace_folder, "add workspace folder")
-    map("<leader>wr", vim.lsp.buf.remove_workspace_folder, "remove workspace folder")
-    map("<leader>wl", function()
-      print(vim.inspect(vim.lsp.buf.list_workspace_folders()))
-    end, "list workspace folders")
   end,
 })
 

@@ -41,7 +41,6 @@ return {
       clues = {
         { mode = "n", keys = "<Leader>f", desc = "Find" },
         { mode = "n", keys = "<Leader>l", desc = "LSP" },
-        { mode = "n", keys = "<Leader>w", desc = "Workspace" },
         { mode = "n", keys = "<Leader>c", desc = "Code" },
         { mode = { "n", "x" }, keys = "<Leader>h", desc = "Git Hunk" },
       },
