@@ -33,7 +33,7 @@ vim.api.nvim_create_autocmd("LspAttach", {
   end,
 })
 
-for _, name in ipairs({ "lua_ls", "bashls", "terraformls", "basedpyright", "ruff" }) do
+for _, name in ipairs({ "bashls", "terraformls", "basedpyright", "ruff" }) do
   local config = vim.lsp.config[name]
   if config and type(config.cmd) == "table" and vim.fn.executable(config.cmd[1]) == 1 then
     vim.lsp.enable(name)
