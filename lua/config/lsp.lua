@@ -38,13 +38,30 @@ vim.api.nvim_create_autocmd("LspAttach", {
   end,
 })
 
-for _, name in ipairs({ "lua_ls", "ts_ls", "bashls", "terraformls", "tofu_ls", "basedpyright", "ruff" }) do
+for _, name in ipairs({ "lua_ls", "bashls", "terraformls", "tofu_ls", "basedpyright", "ruff" }) do
   local config = vim.lsp.config[name]
   if config and type(config.cmd) == "table" and vim.fn.executable(config.cmd[1]) == 1 then
     vim.lsp.enable(name)
   end
 end
 
-if vim.fn.executable("bundle") == 1 then
+if vim.fn.executable("node") == 1 then
+  local root_dir = vim.lsp.config.ts_ls.root_dir
+  vim.lsp.config("ts_ls", {
+    root_dir = function(bufnr, on_dir)
+      root_dir(bufnr, function(root)
+        local server = vim.fs.joinpath(root, "node_modules/.bin/typescript-language-server")
+        if vim.fn.executable(server) == 1 or vim.fn.executable("typescript-language-server") == 1 then
+          on_dir(root)
+        end
+      end)
+    end,
+  })
+  vim.lsp.enable("ts_ls")
+end
+
+local bundle = vim.fn.exepath("bundle")
+local system_bundle = vim.fn.has("macunix") == 1 and bundle == "/usr/bin/bundle"
+if bundle ~= "" and not system_bundle then
   vim.lsp.enable("ruby_lsp")
 end
