@@ -5,7 +5,6 @@ return {
       disableOrganizeImports = true,
       analysis = {
         autoSearchPaths = true,
-        diagnosticMode = "openFilesOnly",
       },
     },
   },
