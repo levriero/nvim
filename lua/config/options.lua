@@ -1,9 +1,7 @@
 local opt = vim.opt
 
 vim.g.mapleader = " "
-vim.g.maplocalleader = "\\"
 
-opt.autowrite = false
 opt.inccommand = "split"
 opt.smartcase = true
 opt.ignorecase = true
@@ -21,12 +19,11 @@ opt.scrolloff = 10
 opt.shiftround = true
 opt.shiftwidth = 2
 opt.tabstop = 2
-opt.softtabstop = 2
+opt.softtabstop = -1
 opt.expandtab = true
 opt.linebreak = true
 opt.breakindent = true
 opt.wrap = false
-opt.cmdheight = 1
 
 vim.o.winborder = "rounded"
 
