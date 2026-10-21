@@ -4,7 +4,6 @@ return {
   lazy = false,
   build = ":TSUpdate",
   config = function()
-    vim.treesitter.language.register("terraform", { "opentofu", "opentofu-vars" })
     vim.api.nvim_create_autocmd("FileType", {
       group = vim.api.nvim_create_augroup("my.treesitter", { clear = true }),
       callback = function(args)
