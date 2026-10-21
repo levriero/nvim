@@ -13,7 +13,6 @@ opt.splitbelow = true
 opt.splitright = true
 opt.signcolumn = "yes"
 opt.mouse = "a"
-opt.clipboard = "unnamedplus"
 opt.undofile = true
 opt.list = true
 opt.listchars = { tab = "» ", nbsp = "␣" }
@@ -32,14 +31,14 @@ opt.cmdheight = 1
 vim.o.winborder = "rounded"
 
 -- Remote clipboard providers target the host; OSC 52 targets the local terminal.
--- Use the unnamed register for paste because OSC 52 read-back is unreliable.
+-- Paste from the local clipboard explicitly through the terminal.
 if os.getenv("SSH_TTY") or os.getenv("SSH_CONNECTION") then
   local osc52 = require("vim.ui.clipboard.osc52")
   -- Mosh accepts only the standard clipboard target, including for the * register.
   local copy = osc52.copy("+")
   local function paste()
-    -- Clipboard providers accept a single type character, without block width.
-    return { vim.fn.getreg('"', 1, true), vim.fn.getregtype('"'):sub(1, 1) }
+    vim.notify("Remote clipboard reads are disabled; paste using your terminal.", vim.log.levels.WARN)
+    return { {}, "v" }
   end
   vim.g.clipboard = {
     name = "OSC 52",
