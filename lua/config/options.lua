@@ -34,15 +34,13 @@ vim.o.winborder = "rounded"
 -- Paste from the local clipboard explicitly through the terminal.
 if os.getenv("SSH_TTY") or os.getenv("SSH_CONNECTION") then
   local osc52 = require("vim.ui.clipboard.osc52")
-  -- Mosh accepts only the standard clipboard target, including for the * register.
-  local copy = osc52.copy("+")
   local function paste()
     vim.notify("Remote clipboard reads are disabled; paste using your terminal.", vim.log.levels.WARN)
     return { {}, "v" }
   end
   vim.g.clipboard = {
     name = "OSC 52",
-    copy = { ["+"] = copy, ["*"] = copy },
+    copy = { ["+"] = osc52.copy("+"), ["*"] = osc52.copy("*") },
     paste = { ["+"] = paste, ["*"] = paste },
   }
 end
