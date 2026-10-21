@@ -7,7 +7,7 @@ return {
 
     local excluded_dirs = { ".git", "node_modules", ".cache", ".venv", ".mypy_cache" }
 
-    local fd_opts = { "--type f" }
+    local fd_opts = { "--type f", "--type l" }
     for _, dir in ipairs(excluded_dirs) do
       table.insert(fd_opts, "--exclude " .. dir)
     end
@@ -26,7 +26,7 @@ return {
 
     fzf.setup({
       "telescope",
-      files = { fd_opts = table.concat(fd_opts, " "), hidden = true, follow = false },
+      files = { fd_opts = table.concat(fd_opts, " "), follow = false },
       grep = { rg_opts = table.concat(rg_opts, " "), hidden = true, follow = false },
     })
 
