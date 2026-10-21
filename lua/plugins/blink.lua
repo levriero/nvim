@@ -19,7 +19,6 @@ return {
       default = { "lsp", "path", "buffer" },
     },
 
-    fuzzy = { implementation = "lua", prebuilt_binaries = { download = false } },
+    fuzzy = { implementation = "lua" },
   },
-  opts_extend = { "sources.default" },
 }
