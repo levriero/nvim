@@ -10,25 +10,20 @@ return {
       end,
       desc = "format buffer",
     },
-    {
-      "<leader>cF",
-      function()
-        vim.b.format_on_save = not vim.b.format_on_save
-        vim.notify("Format on save: " .. (vim.b.format_on_save and "on" or "off"))
-      end,
-      desc = "toggle format on save for this buffer",
-    },
   },
   opts = {
     formatters_by_ft = {
       python = { "ruff_format" },
       sh = { "shfmt" },
+      javascript = { "oxfmt" },
+      javascriptreact = { "oxfmt" },
+      typescript = { "oxfmt" },
+      typescriptreact = { "oxfmt" },
+      json = { "oxfmt" },
+      jsonc = { "oxfmt" },
     },
     default_format_opts = { lsp_format = "fallback" },
-    format_on_save = function(bufnr)
-      if vim.b[bufnr].format_on_save then
-        return { timeout_ms = 500 }
-      end
-    end,
+    notify_no_formatters = false,
+    format_on_save = { timeout_ms = 500 },
   },
 }
