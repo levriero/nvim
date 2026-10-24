@@ -2,6 +2,7 @@ return {
   "saghen/blink.cmp",
   branch = "v1",
   version = "1.*",
+  dependencies = { "rafamadriz/friendly-snippets" },
 
   ---@module 'blink.cmp'
   ---@type blink.cmp.Config
@@ -16,7 +17,7 @@ return {
     cmdline = { enabled = false },
 
     sources = {
-      default = { "lsp", "path", "buffer" },
+      default = { "lsp", "path", "snippets", "buffer" },
     },
 
     fuzzy = { implementation = "lua" },
