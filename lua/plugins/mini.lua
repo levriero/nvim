@@ -26,6 +26,12 @@ return {
 
     require("mini.icons").setup()
 
+    local indentscope = require("mini.indentscope")
+    indentscope.setup({
+      draw = { animation = indentscope.gen_animation.none() },
+      symbol = "│",
+    })
+
     require("mini.trailspace").setup()
     vim.keymap.set("n", "<leader>cw", function()
       local trailspace = require("mini.trailspace")
