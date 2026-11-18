@@ -1,14 +1,23 @@
 local lazypath = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"
-if not vim.uv.fs_stat(lazypath .. "/lua/lazy/init.lua") then
-  vim.notify("Plugins unavailable; see Neovim setup in the dotfiles README.md", vim.log.levels.WARN)
-  return false
+if not vim.uv.fs_stat(lazypath) then
+  local output = vim.fn.system({
+    "git",
+    "clone",
+    "--filter=blob:none",
+    "--branch=stable",
+    "https://github.com/folke/lazy.nvim.git",
+    lazypath,
+  })
+  if vim.v.shell_error ~= 0 then
+    vim.notify("Failed to clone lazy.nvim:\n" .. output, vim.log.levels.ERROR)
+    return false
+  end
 end
 vim.opt.rtp:prepend(lazypath)
 
 require("lazy").setup({
   spec = { { import = "plugins" } },
   local_spec = false,
-  install = { missing = false },
   pkg = { enabled = false },
   rocks = { enabled = false },
 })
