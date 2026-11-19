@@ -26,6 +26,7 @@ return {
 
     fzf.setup({
       "telescope",
+      fzf_colors = true,
       files = { fd_opts = table.concat(fd_opts, " "), follow = false },
       grep = { rg_opts = table.concat(rg_opts, " "), hidden = true, follow = false },
     })
