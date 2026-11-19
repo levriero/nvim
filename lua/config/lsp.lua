@@ -34,7 +34,7 @@ vim.api.nvim_create_autocmd("LspAttach", {
   end,
 })
 
-for _, name in ipairs({ "bashls", "terraformls", "basedpyright", "ruff" }) do
+for _, name in ipairs({ "bashls", "terraformls", "basedpyright", "ruff", "gopls", "lua_ls" }) do
   local config = vim.lsp.config[name]
   if config and type(config.cmd) == "table" and vim.fn.executable(config.cmd[1]) == 1 then
     vim.lsp.enable(name)
@@ -56,8 +56,6 @@ if vim.fn.executable("node") == 1 then
   vim.lsp.enable("ts_ls")
 end
 
-local bundle = vim.fn.exepath("bundle")
-local system_bundle = vim.fn.has("macunix") == 1 and bundle == "/usr/bin/bundle"
-if bundle ~= "" and not system_bundle then
+if vim.fn.executable("ruby-lsp") == 1 then
   vim.lsp.enable("ruby_lsp")
 end
