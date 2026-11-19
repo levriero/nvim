@@ -14,11 +14,12 @@ vim.api.nvim_create_autocmd("LspAttach", {
       client.server_capabilities.hoverProvider = false
     end
 
-    -- Formatting is explicit through Conform; keep gq's built-in text wrapping.
+    -- Keep gq's built-in text wrapping; <leader>cf formats through the server.
     vim.bo[bufnr].formatexpr = ""
     local map = function(lhs, rhs, desc)
       vim.keymap.set("n", lhs, rhs, { buf = bufnr, desc = desc })
     end
+    vim.keymap.set({ "n", "x" }, "<leader>cf", vim.lsp.buf.format, { buf = bufnr, desc = "format" })
     local navigation = function(lhs, method, action, desc)
       map(lhs, function()
         if #vim.lsp.get_clients({ bufnr = bufnr, method = method }) > 0 then
