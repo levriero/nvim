@@ -1,6 +1,5 @@
 return {
   "saghen/blink.cmp",
-  branch = "v1",
   version = "1.*",
   dependencies = { "rafamadriz/friendly-snippets" },
 
