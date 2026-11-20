@@ -27,17 +27,13 @@ opt.wrap = false
 
 vim.o.winborder = "rounded"
 
--- Remote clipboard providers target the host; OSC 52 targets the local terminal.
--- Paste from the local clipboard explicitly through the terminal.
-if os.getenv("SSH_TTY") or os.getenv("SSH_CONNECTION") then
-  local osc52 = require("vim.ui.clipboard.osc52")
-  local function paste()
-    vim.notify("Remote clipboard reads are disabled; paste using your terminal.", vim.log.levels.WARN)
-    return { {}, "v" }
-  end
-  vim.g.clipboard = {
-    name = "OSC 52",
-    copy = { ["+"] = osc52.copy("+"), ["*"] = osc52.copy("*") },
-    paste = { ["+"] = paste, ["*"] = paste },
-  }
+-- The terminals deny OSC 52 reads, so the built-in paste would block for up to 10 seconds.
+local osc52 = require("vim.ui.clipboard.osc52")
+local function paste()
+  return { {}, "v" }
 end
+vim.g.clipboard = {
+  name = "OSC 52",
+  copy = { ["+"] = osc52.copy("+"), ["*"] = osc52.copy("*") },
+  paste = { ["+"] = paste, ["*"] = paste },
+}
