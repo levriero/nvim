@@ -1,4 +1,3 @@
--- Set tmux @pane-is-vim during startup for pane detection.
 local ss = require("smart-splits")
 ss.setup({ mux = { backend = "smart-splits-backend-tmux" } })
 

@@ -3,7 +3,7 @@ if vim.fn.has("nvim-0.12") == 0 then
   return false
 end
 
-vim.pack.add({
+local ok, err = pcall(vim.pack.add, {
   "https://github.com/smart-splits-nvim/backend-tmux",
   { src = "https://github.com/saghen/blink.cmp", version = vim.version.range("1.*") },
   "https://github.com/rafamadriz/friendly-snippets",
@@ -16,6 +16,10 @@ vim.pack.add({
   { src = "https://github.com/smart-splits-nvim/smart-splits.nvim", version = vim.version.range("^3.0.0") },
   "https://github.com/folke/zen-mode.nvim",
 }, { confirm = false })
+if not ok then
+  vim.notify(err, vim.log.levels.ERROR)
+  return false
+end
 
 vim.cmd.colorscheme("kanso-zen")
 require("plugins.mini")
