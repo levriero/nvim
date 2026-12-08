@@ -1,5 +1,5 @@
 local ss = require("smart-splits")
-ss.setup({ mux = { backend = "smart-splits-backend-tmux" } })
+ss.setup({ mux = { backend = "smart-splits-backend-tmux", warn_if_unusable = false } })
 
 vim.keymap.set("n", "<C-h>", ss.move_cursor_left, { desc = "move left" })
 vim.keymap.set("n", "<C-j>", ss.move_cursor_down, { desc = "move down" })
