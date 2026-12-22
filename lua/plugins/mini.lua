@@ -11,7 +11,7 @@ require("mini.surround").setup({
     suffix_next = "",
   },
 })
--- A Visual ys mapping delays the built-in y command.
+-- mini.surround also maps ys in Visual mode, which delays the built-in y.
 vim.keymap.del("x", "ys")
 vim.keymap.set("x", "<leader>sa", function()
   require("mini.surround").add("visual")

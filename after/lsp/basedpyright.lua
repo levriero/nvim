@@ -1,4 +1,3 @@
--- Ruff handles import actions.
 return {
   settings = {
     basedpyright = {
