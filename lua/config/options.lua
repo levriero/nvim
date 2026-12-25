@@ -27,7 +27,6 @@ opt.wrap = false
 
 vim.o.winborder = "rounded"
 
--- The terminals deny OSC 52 reads, so the built-in paste would block for up to 10 seconds.
 local osc52 = require("vim.ui.clipboard.osc52")
 local function paste()
   return { {}, "v" }

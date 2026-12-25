@@ -14,7 +14,6 @@ vim.api.nvim_create_autocmd("LspAttach", {
       client.server_capabilities.hoverProvider = false
     end
 
-    -- Neovim's LSP client points formatexpr at the server, which stops gq wrapping text.
     vim.bo[bufnr].formatexpr = ""
     local map = function(lhs, rhs, desc)
       vim.keymap.set("n", lhs, rhs, { buf = bufnr, desc = desc })
