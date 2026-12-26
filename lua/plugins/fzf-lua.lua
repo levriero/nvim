@@ -1,3 +1,7 @@
+if vim.fn.executable("fzf") == 0 then
+  return
+end
+
 local fzf = require("fzf-lua")
 
 local excluded_dirs = { ".git", "node_modules", ".cache", ".venv", ".mypy_cache" }
