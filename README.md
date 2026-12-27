@@ -13,4 +13,5 @@ The first launch downloads plugins from GitHub. Install `fzf` for pickers, `ripg
 
 ```sh
 git -C ~/.config/nvim pull --ff-only
+nvim +:packupdate!
 ```
